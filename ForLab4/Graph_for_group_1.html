@@ -1,0 +1,424 @@
+<!doctype html>
+                  <html lang="ru">
+                    <head>
+                    <meta charset="utf-8"/>
+                    <title>Interractive graph</title>
+                    <style>
+                      .parent > div {
+                        background: #eee;
+                        float: left;
+                        margin-right: 2%;
+                        padding: 10px;
+                        border: 1px solid #ccc;
+                        -webkit-box-sizing: border-box;
+                        -moz-box-sizing: border-box;
+                        box-sizing: border-box;
+                      }
+                      #all_information{
+                        overflow-y:scroll;
+                        overflow-x:scroll;
+                      }
+                      #mynetwork {
+                          width: 1600px;
+                          height: 800px;
+                          border: 1px solid lightgray;
+                      }
+                      table, td,th {
+                        border: 1px solid black; 
+                        border-collapse: collapse;
+                      }
+                    </style>
+                    </head>
+                    <body>
+                    
+                    <div class="parent">
+                        <div id="mynetwork"></div>
+                        <div id="all_information"></div>
+                    </div>
+                    
+                    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css">
+                    <script src="https://visjs.github.io/vis-network/standalone/umd/vis-network.min.js"></script>
+                    <script>
+var nodes = new vis.DataSet([
+{         id: 1, 
+                                label: "автолюбитель"
+},{         id: 2, 
+                                label: "моэк"
+},{         id: 3, 
+                                label: "вагончик"
+},{         id: 4, 
+                                label: "бабулька"
+},{         id: 5, 
+                                label: "застройщик"
+},{         id: 6, 
+                                label: "nдмитрийn"
+},{         id: 7, 
+                                label: "спортивный"
+},{         id: 8, 
+                                label: "тротуар"
+},{         id: 9, 
+                                label: "стройтехник"
+},{         id: 10, 
+                                label: "сосулька"
+},{         id: 11, 
+                                label: "растяжка"
+},{         id: 12, 
+                                label: "навал"
+},{         id: 13, 
+                                label: "бомж"
+},{         id: 14, 
+                                label: "асфальт"
+},{         id: 15, 
+                                label: "абп"
+},{         id: 16, 
+                                label: "оив"
+},{         id: 17, 
+                                label: "ветошь"
+},{         id: 18, 
+                                label: "тульский"
+},{         id: 19, 
+                                label: "гравий"
+},{         id: 20, 
+                                label: "мосгаз"
+},{         id: 21, 
+                                label: "штендер"
+},{         id: 22, 
+                                label: "севансай"
+},{         id: 23, 
+                                label: "газзона"
+},{         id: 24, 
+                                label: "графитчик"
+},{         id: 25, 
+                                label: "земля"
+},{         id: 26, 
+                                label: "вы"
+},{         id: 27, 
+                                label: "пятёрочка"
+},{         id: 28, 
+                                label: "промоина"
+},{         id: 29, 
+                                label: "яма"
+},{         id: 30, 
+                                label: "миск"
+},{         id: 31, 
+                                label: "озёрный"
+},{         id: 32, 
+                                label: "газон  территория"
+},{         id: 33, 
+                                label: "раскопки  "
+},{         id: 34, 
+                                label: "электричеством  "
+},{         id: 35, 
+                                label: "носки  "
+},{         id: 36, 
+                                label: "двор  "
+},{         id: 37, 
+                                label: "уважением  "
+},{         id: 38, 
+                                label: "одеждой  "
+},{         id: 39, 
+                                label: "году  "
+},{         id: 40, 
+                                label: "дорогу  "
+},{         id: 41, 
+                                label: "тротуаром  "
+},{         id: 42, 
+                                label: "ограждении  часть"
+},{         id: 43, 
+                                label: "дето  "
+},{         id: 44, 
+                                label: "туалет  "
+},{         id: 45, 
+                                label: "неровностями  "
+},{         id: 46, 
+                                label: "провалы  "
+},{         id: 47, 
+                                label: "проблем  "
+},{         id: 48, 
+                                label: "классу  опасность"
+},{         id: 49, 
+                                label: "киоск  "
+},{         id: 50, 
+                                label: "дороге  "
+},{         id: 51, 
+                                label: "окончания  ремонт"
+},{         id: 52, 
+                                label: "сроки  проведение"
+},{         id: 53, 
+                                label: "цепью  "
+},{         id: 54, 
+                                label: "склад  "
+},{         id: 55, 
+                                label: "тракторами  "
+},{         id: 56, 
+                                label: "маркером  "
+},{         id: 57, 
+                                label: "зону  "
+},{         id: 58, 
+                                label: "удовлетворительной  "
+},{         id: 59, 
+                                label: "стороны  "
+},{         id: 60, 
+                                label: "мусорками  "
+},{         id: 61, 
+                                label: "основании  лестница"
+},{         id: 62, 
+                                label: "то  "
+},{         id: 63, 
+                                label: "техникой  "
+},{         id: 64, 
+                                label: "правила  "
+},{         id: 65, 
+                                label: "порядок  "
+},   ]);
+var edges = new vis.DataSet([{       from: 1, 
+                    to: 32, 
+                    arrows: "to",
+                    label: "используют",
+                    info: {'sent_0': 'Автолюбители активно используют газон придомовой территории д25 в качестве парковки'}
+},{       from: 2, 
+                    to: 33, 
+                    arrows: "to",
+                    label: "проводил",
+                    info: {'sent_1': 'МОЭК проводил раскопки ничего после себя не восстановил помял ограждения снятые ограждения на место не вернули'}
+},{       from: 3, 
+                    to: 34, 
+                    arrows: "to",
+                    label: "освещаются",
+                    info: {'sent_2': 'Вагончики освещаются электричеством от дома 10 к1'}
+},{       from: 4, 
+                    to: 35, 
+                    arrows: "to",
+                    label: "продаёт",
+                    info: {'sent_3': 'Бабулька продаёт носки и спуска от метро к киноцентру'}
+},{       from: 5, 
+                    to: 36, 
+                    arrows: "to",
+                    label: "использует",
+                    info: {'sent_4': 'Поэтому Застройщик использует наш двор как свою стройплощадку о которой нет никаких вывесок'}
+},{       from: 6, 
+                    to: 37, 
+                    arrows: "to",
+                    label: "прилагаются",
+                    info: {'sent_5': 'Фотографии  прилагаютсяnnС уважениемnДмитрийn'}
+},{       from: 7, 
+                    to: 38, 
+                    arrows: "to",
+                    label: "торгуют",
+                    info: {'sent_6': 'Под мостом между метро Спортивная и мцк торгуют одеждой утром не было днем уже появились'}
+},{       from: 8, 
+                    to: 39, 
+                    arrows: "to",
+                    label: "сделан",
+                    info: {'sent_7': 'Тротуара был сделан в прошлом году и теперь выглядит так'}
+},{       from: 9, 
+                    to: 40, 
+                    arrows: "to",
+                    label: "разбила",
+                    info: {'sent_8': 'Стройтехника разбила дорогу и слой грязи такой что становится невозможным добраться до общ транспорта а другой дороги нет'}
+},{       from: 10, 
+                    to: 41, 
+                    arrows: "to",
+                    label: "висят",
+                    info: {'sent_9': 'Сосульки с руку висят над тротуаром'}
+},{       from: 11, 
+                    to: 42, 
+                    arrows: "to",
+                    label: "раположена",
+                    info: {'sent_10': 'Растяжка раположена на ограждении проезжей части и тротуара перед входом в подземный переход'}
+},{       from: 12, 
+                    to: 43, 
+                    arrows: "to",
+                    label: "пролежали",
+                    info: {'sent_11': 'Навалы грунта непонятного происхождения пролежали здесь все дето и продолжают лежать'}
+},{       from: 13, 
+                    to: 44, 
+                    arrows: "to",
+                    label: "устроили",
+                    info: {'sent_12': 'Бомжи там устроили себе туалет а наши дети ходят в школу мимо этих развалин'}
+},{       from: 14, 
+                    to: 45, 
+                    arrows: "to",
+                    label: "положен",
+                    info: {'sent_13': 'Асфальт положен с частичными неровностями'}
+},{       from: 15, 
+                    to: 46, 
+                    arrows: "to",
+                    label: "имеет",
+                    info: {'sent_14': 'На сегодняшний день на месте ремонтных работ АБП имеет провалы'}
+},{       from: 16, 
+                    to: 47, 
+                    arrows: "to",
+                    label: "не выявили",
+                    info: {'sent_15': 'ОИВ не выявили никаких проблем и опровергли мое сообщение'}
+},{       from: 17, 
+                    to: 48, 
+                    arrows: "to",
+                    label: "относится",
+                    info: {'sent_16': 'Ветошь относится к 4 классу опасности он хоть и малоопасен но влияет на загрязнение окружающей среды'}
+},{       from: 18, 
+                    to: 49, 
+                    arrows: "to",
+                    label: "разместили",
+                    info: {'sent_17': 'Примерно месяц назад около метро Тульская на тротуаре разместили киоск'}
+},{       from: 19, 
+                    to: 50, 
+                    arrows: "to",
+                    label: "раскидывается",
+                    info: {'sent_18': 'Гравий раскидывается по дороге техникой и пешеходами'}
+},{       from: 14, 
+                    to: 51, 
+                    arrows: "to",
+                    label: "деформировался",
+                    info: {'sent_19': 'Асфальт деформировался после окончания ремонта изза провала грунта под ним'}
+},{       from: 20, 
+                    to: 52, 
+                    arrows: "to",
+                    label: "не уложился",
+                    info: {'sent_20': 'Мосгаз не уложился в установленные сроки проведения реконструкции в связи с этим занимает место на общественной парковкесогласно вывеске дата окончания работ151114'}
+},{       from: 21, 
+                    to: 53, 
+                    arrows: "to",
+                    label: "прикреплен",
+                    info: {'sent_21': 'Штендер с рекламой разливных напитков прикреплен цепью к дереву'}
+},{       from: 22, 
+                    to: 54, 
+                    arrows: "to",
+                    label: "устроила",
+                    info: {'sent_22': 'Севансая 23 с2 какая то шарашка устроила склад'}
+},{       from: 23, 
+                    to: 55, 
+                    arrows: "to",
+                    label: "уничтожен",
+                    info: {'sent_23': 'Газзон уничтожен тракторами и самосвалами'}
+},{       from: 24, 
+                    to: 56, 
+                    arrows: "to",
+                    label: "отметились",
+                    info: {'sent_24': 'Графитчики отметились черным маркером на здании возле ворот клиники'}
+},{       from: 25, 
+                    to: 57, 
+                    arrows: "to",
+                    label: "попадает",
+                    info: {'sent_25': 'Земля с него во время дождя попадает на пешеходную зону и проезжую часть'}
+},{       from: 26, 
+                    to: 58, 
+                    arrows: "to",
+                    label: "признаете",
+                    info: {'sent_26': 'Там постоянно ходят дети а Вы такую работу признаете удовлетворительной'}
+},{       from: 14, 
+                    to: 59, 
+                    arrows: "to",
+                    label: "провалился",
+                    info: {'sent_27': 'Асфальт после ремонтных работ на теплотрассе провалился с одной стороны на полметра и продолжает проседать напротив угла дома и подъезда 2'}
+},{       from: 27, 
+                    to: 60, 
+                    arrows: "to",
+                    label: "не следит",
+                    info: {'sent_28': 'Пятёрочка не следит за своими мусорками в итоге это превратилось в свалку'}
+},{       from: 28, 
+                    to: 61, 
+                    arrows: "to",
+                    label: "образовалась",
+                    info: {'sent_29': 'Промоина таким образом образовалась в основании лестницы  лужа заполнила всю ширину подхода'}
+},{       from: 29, 
+                    to: 62, 
+                    arrows: "to",
+                    label: "не закопана",
+                    info: {'sent_30': 'Яма не закопана несмотря на то что работы закончены 30 марта'}
+},{       from: 30, 
+                    to: 63, 
+                    arrows: "to",
+                    label: "сломало",
+                    info: {'sent_31': 'МИСК проводя работы на территории природного заказника Долина реки Сетунь сломало тяжёлой техникой деревянный настил от'}
+},{       from: 30, 
+                    to: 64, 
+                    arrows: "to",
+                    label: "нарушает",
+                    info: {'sent_32': 'МИСК выполняя работы по строительству регулярно нарушает правила вынося грунт со стройки на Проектируемый 726й проезд на который выходят четыре выездаnМаршрутом пользуются как местные жители так и сотрудники бизнес центра'}
+},{       from: 31, 
+                    to: 65, 
+                    arrows: "to",
+                    label: "не приведена",
+                    info: {'sent_33': 'После прокладки коммуникаций при строительстве метро Озерная не приведена в порядок прилегающая территория'}
+},   ]);
+
+      var container = document.getElementById('mynetwork');
+      var data = {
+        nodes: nodes,
+        edges: edges
+      };
+      var options = {
+        "physics":{
+          "barnesHut":{
+            "gravitationalConstant": -4000, 
+            "springConstant": 0.006,
+            "damping":0.2
+          },
+          "repulsion":{"nodeDistance":300}
+        }
+      };
+
+    var network = new vis.Network(container, data, options);
+    var res_container = document.getElementById('all_information');
+
+    network.on( 'click', function(properties) {
+        var clickedNodes = nodes.get(properties.nodes);
+        var clickedEdges = edges.get(properties.edges);
+        var clickedObject;
+
+        if (clickedNodes.length==0 & clickedEdges.length==0){
+            console.log("")
+            } else {
+                    clickedObject = clickedEdges[0] 
+                    var total_sum_by_doctype = clickedObject['info'];
+                    var tsbd_labels = Object.keys(total_sum_by_doctype);
+                    var tsbd_values = Object.values(total_sum_by_doctype);
+                    createTable(tsbd_labels, tsbd_values);
+                    } 
+    });
+
+    function createTable(labels, values){
+      var table = document.getElementById('text_information');
+      if (table != null)
+      {
+        table.remove(table);
+        table = document.createElement('table');
+        table.setAttribute('id', 'text_information');
+        res_container.appendChild(table);
+      }
+      else{
+        table = document.createElement('table');
+        table.setAttribute('id', 'text_information');
+        res_container.appendChild(table);
+      }
+      var tr_header = document.createElement('tr');
+      var th_col_label = document.createElement('th');
+      th_col_label.innerHTML = "Номер";
+      var th_col_value = document.createElement('th');
+      th_col_value.innerHTML = "Предложение, которое содержит ребро";
+      tr_header.appendChild(th_col_label);
+      tr_header.appendChild(th_col_value);
+      table.appendChild(tr_header);
+
+      for (var i=0; i < labels.length; i++){
+        var tr = document.createElement('tr');
+        let td1 = document.createElement('td');
+        td1.innerHTML = labels[i]
+        let td2 = document.createElement('td');
+        td2.innerHTML = values[i]
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        table.appendChild(tr);
+      }
+    }
+
+
+    </script>
+    <style>
+      #all_information {
+        overflow-y:scroll;
+      }
+    </style>
+    </body>
+    </html>
